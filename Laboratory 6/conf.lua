@@ -1,5 +1,5 @@
 function love.conf(t)
-    t.window.title = "Restriction Digest"
+    t.window.title = "Laboratory 6"
     t.window.width = 1280
     t.window.height = 820
     t.window.minwidth = 1100

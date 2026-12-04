@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font: 13px "Liberation Sans", Arial, sans-serif; color: #777; }
+canvas { display: block; outline: none; }
+#status { position: absolute; }
+</style>
+</head>
+<body>
+<div id="status">Loading</div>
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<script>
+var label = document.getElementById("status");
+var canvas = document.getElementById("canvas");
+window.addEventListener("keydown", function (e) {
+  if ([32, 37, 38, 39, 40, 9].indexOf(e.keyCode) > -1) e.preventDefault();
+});
+window.addEventListener("click", function () { canvas.focus({ preventScroll: true }); });
+var Module = {
+  arguments: ["./game.love"],
+  INITIAL_MEMORY: 134217728,
+  canvas: canvas,
+  printErr: console.error.bind(console),
+  setStatus: function (text) {
+    label.textContent = text || "";
+    if (!text && Module.remainingDependencies === 0) label.style.display = "none";
+  },
+  totalDependencies: 0,
+  remainingDependencies: 0,
+  monitorRunDependencies: function (left) {
+    this.remainingDependencies = left;
+    this.totalDependencies = Math.max(this.totalDependencies, left);
+    Module.setStatus(left ? "Loading " + (this.totalDependencies - left) + " / " + this.totalDependencies : "");
+  }
+};
+window.onerror = function () { label.style.display = "block"; label.textContent = "Error"; };
+</script>
+<script src="game.js"></script>
+<script async src="love.js" onload="Love(Module)"></script>
+</body>
+</html>

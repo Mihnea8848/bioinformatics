@@ -104,6 +104,10 @@ end
 
 local function loadTarget(path)
     local ok, name, dna = pcall(core.readFasta, path)
+    local bundled = path:match("[^/\\]+$")
+    if not ok and love.filesystem.getInfo(bundled) then
+        ok, name, dna = pcall(core.readFasta, bundled, love.filesystem.lines)
+    end
     if not ok or not dna or #dna == 0 then
         message = "No DNA sequence in " .. path:match("[^/\\]+$")
         return

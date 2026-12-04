@@ -57,9 +57,9 @@ function M.frequencies(s)
     return counts
 end
 
-function M.readFasta(path)
+function M.readFasta(path, lines)
     local title, parts = nil, {}
-    for raw in io.lines(path) do
+    for raw in (lines or io.lines)(path) do
         local line = raw:gsub("\r", "")
         if line:sub(1, 1) == ">" then
             title = title or line:sub(2)

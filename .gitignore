@@ -3,3 +3,6 @@ __pycache__/
 Laboratory 3/cache/
 Laboratory 4/samples.txt
 Laboratory 5/sequence.txt
+_site/
+web/node_modules/
+web/package-lock.json

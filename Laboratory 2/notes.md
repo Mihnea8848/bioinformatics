@@ -1,4 +1,4 @@
-# Laboratory 1
+# Laboratory 2
 
 
 ### Exercise 1

@@ -106,7 +106,10 @@ end
 
 local function loadFont(name, size)
     local file = io.open(FONT_DIR .. name, "rb")
-    if not file then return love.graphics.newFont(size) end
+    if not file then
+        local bundled = "fonts/" .. name
+        return love.filesystem.getInfo(bundled) and love.graphics.newFont(bundled, size) or love.graphics.newFont(size)
+    end
     local data = love.filesystem.newFileData(file:read("*a"), name)
     file:close()
     return love.graphics.newFont(love.font.newTrueTypeRasterizer(data, size))

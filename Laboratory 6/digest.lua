@@ -24,6 +24,8 @@ local selected, hoveredBand = nil, nil
 
 local function readFasta(path)
     local file = io.open(path)
+    local bundled = path:match("[^/\\]+$")
+    if not file and love.filesystem.getInfo(bundled) then file = love.filesystem.newFile(bundled, "r") end
     if not file then return nil, "Cannot open " .. path:match("[^/]+$") end
     local title, parts = nil, {}
     for line in file:lines() do

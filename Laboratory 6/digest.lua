@@ -147,13 +147,12 @@ local function drawHeader(w)
     local info = genome and string.format("Sequence: %s     Length: %s bp (linear)     GC content: %.1f%%",
         genome.title, commas(#genome.dna), genome.gc) or "No sequence loaded"
     text(fit(info, fonts.body, w * 0.66), 24, 50, fonts.body, GREY)
-    text(message or "Drag a FASTA file onto the window to analyse another sequence", w * 0.4, 52, fonts.small,
-        message and ERROR or GREY, "right", w * 0.6 - 24)
+    if message then text(message, w * 0.4, 52, fonts.small, ERROR, "right", w * 0.6 - 24) end
     rule(24, 76, w - 48, 1.5)
 end
 
 local function drawEnzymes(x, y, w)
-    heading("A", "Restriction enzymes", x, y, w, "select the enzymes to digest with")
+    heading("A", "Restriction enzymes", x, y, w)
     local top, rowHeight, cw = y + 30, 44, fonts.mono:getWidth("A")
     rule(x, top, w, 1.2)
     for _, column in ipairs({ { "Enzyme", 22 }, { "Recognition site", 136 }, { "Ends", 286 } }) do
@@ -266,9 +265,6 @@ local function drawLegend(x, y, w)
     end
     local bottom = y + 26 + #lanes * 22 + 2
     rule(x, bottom, w, 1.2)
-    text("Migration distance is modelled as linear in log10(fragment length). Band intensity is proportional to DNA mass. "
-        .. "Fragments shorter than " .. SMALLEST .. " bp have run off the gel. Sizes of the selected lane are labelled on the right of the gel.",
-        x, bottom + 10, fonts.caption, GREY, "left", w)
 end
 
 local function dashed(x1, x2, y)
@@ -306,7 +302,7 @@ local function drawAnnotations(lane, x, top, bottom)
 end
 
 local function drawGel(x, y, w, h)
-    heading("C", "Simulated agarose gel electrophoresis", x, y, w, "hover to measure, click a band to select it")
+    heading("C", "Simulated agarose gel electrophoresis", x, y, w)
     local laneWidth = math.min(LANE_WIDTH, (w * 0.55 - 80) / #lanes)
     local gelX, gelTop, gelH = x + 62, y + 58, h - 66
     local gelW = #lanes * laneWidth + 12
@@ -412,7 +408,7 @@ local function drawGel(x, y, w, h)
 end
 
 local function drawMap(x, y, w, h)
-    heading("D", "Linear restriction map", x, y, w, "hover a site to see its position")
+    heading("D", "Linear restriction map", x, y, w)
     local tracks = {}
     for _, enzyme in ipairs(ENZYMES) do
         if enzyme.enabled then tracks[#tracks + 1] = enzyme end

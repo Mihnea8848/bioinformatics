@@ -77,7 +77,7 @@ local function dashedV(x, y1, y2)
 end
 
 local function drawMap(x, y, w, h)
-    heading("A", "Element map", x, y, w, "arrows mark the inverted repeats; click an element to select it")
+    heading("A", "Element map", x, y, w)
     local left, right, length = x + 8, x + w - 30, #sequence
     local function edge(p) return left + (p - 1) / length * (right - left) end
     local baseY = y + h - 26
@@ -163,18 +163,13 @@ local function drawTable(x, y, w, h)
         if e.case then exact = exact + 1 end
     end
     local perfect = exact == #planted and exact == #found
-    local summary = string.format("Planted: %d elements (two sequential, a nested pair, an overlapping pair). Recovered exactly: %d of %d.%s",
-        #planted, exact, #planted, #found > exact and "  Not planted: " .. (#found - exact) .. "." or "")
+    local summary = string.format("Recovered exactly: %d of %d.%s",
+        exact, #planted, #found > exact and "  Not planted: " .. (#found - exact) .. "." or "")
     text(summary, x, bottom + 10, fonts.body, perfect and INK or ERROR, "left", w)
-    text("Detection: every " .. te.IR_MIN .. "-mer is paired with a downstream copy of its reverse complement that starts at least "
-        .. te.MIN_GAP .. " bp after it ends; each pair is extended outwards and inwards to the maximal inverted repeat. "
-        .. "An element runs from the first base of its left repeat to the last base of its right repeat (length = End - Start + 1). "
-        .. "Elements that share bases are reported as nested (contains / inside) or overlapping.",
-        x, bottom + 34, fonts.caption, GREY, "left", w)
 end
 
 local function drawSequence(x, y, w, h)
-    heading("C", "Sequence", x, y, w, "5' to 3'; inverted repeats shaded")
+    heading("C", "Sequence", x, y, w)
     local font = fonts.monoSmall
     local cw = font:getWidth("A")
     local numberW = cw * 5

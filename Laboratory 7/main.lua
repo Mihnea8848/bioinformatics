@@ -147,7 +147,7 @@ local function drawHeader(w)
 end
 
 local function drawInput(x, y, w)
-    heading("A", "Input", x, y, w, "click a sequence to edit it")
+    heading("A", "Input", x, y, w)
     local cy = y + 32
     for _, field in ipairs(fields) do
         text(field.label, x, cy + 5, fonts.bodyBold, INK)
@@ -183,7 +183,7 @@ local function drawInput(x, y, w)
 end
 
 local function drawAlignment(x, y, w, h)
-    heading("B", "Optimal global alignment", x, y, w, "| identity   . mismatch   - gap")
+    heading("B", "Optimal global alignment", x, y, w)
     local r, font = result, fonts.mono
     local cw, lh = font:getWidth("A"), 18
     local labelW = cw * 8
@@ -237,8 +237,6 @@ local function drawAlignment(x, y, w, h)
         text(row[2], x + 120, ry + 3, fonts.monoSmall, INK)
     end
     rule(x, cy + 4 + #rows * 20, w, 1.2)
-    text("Traceback starts at F(n,m) and prefers the diagonal, then up (gap in S2), then left (gap in S1).",
-        x, cy + 14 + #rows * 20, fonts.caption, GREY, "left", w)
     love.graphics.setScissor()
 end
 
@@ -282,7 +280,7 @@ local function drawLegend(x, y, w)
 end
 
 local function drawMatrix(x, y, w, h)
-    heading("C", "Score matrix F", x, y, w, "hover a cell to see how its value was computed")
+    heading("C", "Score matrix F", x, y, w)
     local r = result
     local n, m = #r.a, #r.b
     local top, legendH = y + 36, 50

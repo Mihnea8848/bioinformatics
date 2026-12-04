@@ -175,7 +175,7 @@ for i = 1, #sequence, 60 do
 end
 
 print()
-print("Planted elements (expected output)")
+print("Planted elements")
 print(" #  Start   End  Length  IR  Inverted repeat   Case")
 for i, e in ipairs(planted) do
     print(string.format("%2d  %5d %5d  %6d  %2d  %-16s  %s", i, e.start, e.stop, e.length, e.irLength, e.ir, e.case))

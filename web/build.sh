@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WEB="$ROOT/web"
-OUT="${1:-$ROOT/_site}"
+OUT=$(realpath -m "${1:-$ROOT/_site}")
 GENOME="$ROOT/Laboratory 3/GCF_002194405.1_ViralProj390412_genomic.fna"
 FONTS=(LiberationSans-Regular LiberationSans-Bold LiberationSerif-Bold LiberationSerif-Italic LiberationMono-Regular)
 FONT_DIR=$(dirname "$(find /usr/share/fonts -name LiberationMono-Regular.ttf | head -1)")
